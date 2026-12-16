@@ -6,7 +6,11 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+list(APPEND CMAKE_MODULE_PATH "${PROJECT_SOURCE_DIR}/cmake")
+
 option(KVLITE_BUILD_APP "Build the kvlite command-line app" ON)
+
+include(Dependencies)
 
 add_subdirectory(configured)
 add_subdirectory(src)

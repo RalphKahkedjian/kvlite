@@ -5,38 +5,100 @@
 #include <string_view>
 #include <optional>
 
+#include <cxxopts.hpp>
+#include <fmt/core.h>
+
+
 int main(int argc, char* argv[]) {
 
-  if (argc > 1) {
-    std::string_view arg_value = argv[1];
-    if (arg_value == "--version") {
-      std::cout << "\nVersion: " << kvlite::project_name << " " << kvlite::project_version << "\n";
-      return 0;
+  // Create instance if MemoryStore class
+  kvlite::MemoryStore memoryStore;
+
+  // Setup options for cxxopts
+  cxxopts::Options options("kvlite", "get and set variables in kvlite simple database");
+  options.add_options()
+  ("h,help", "Print help")
+  ("v,version", "Print version")
+  ("command", "The command entered by the user", cxxopts::value<std::string>())
+  ("key", "The key entered by the user to get value", cxxopts::value<std::string>())
+  ("value", "The value set for that key entered by the user", cxxopts::value<std::string>());
+  options.positional_help("<command> [key] [value]");
+
+  options.parse_positional({"command", "key", "value"});
+
+  cxxopts::ParseResult result;
+
+  // Try to parse the arguments safely in a try / catch block
+  try
+  {
+    result = options.parse(argc, argv);
+  }
+
+  catch(const cxxopts::exceptions::exception& e)
+  {
+    fmt::print(stderr, "An exception occurred: {}\n", e.what());
+    return 1;
+  }
+
+  // if argument is help then print help
+  if(result.count("help"))
+  {
+    fmt::print("{}\n", options.help());
+    return 0;
+  }
+
+  // if argument is version then print version
+  if(result.count("version"))
+  {
+    fmt::print("Version: {} {}\n", kvlite::project_name, kvlite::project_version);
+    return 0;
+  }
+
+  // if no command
+  if (!result.count("command"))
+  {
+    fmt::print("{}\n", options.help());
+    return 1;
+  }
+
+  // store the command prompt into a string & check if key and value are not empty
+  std::string cmnd = result["command"].as<std::string>();
+  // command == set
+  if (cmnd == "set")
+  {
+    if (!result.count("key") || !result.count("value")) {
+      fmt::print(stderr, "Key or value missing\n");
+      return 1;
+    }
+
+    memoryStore.set(result["key"].as<std::string>(), result["value"].as<std::string>());
+    fmt::print("OK\n");
+  }
+
+  // command == get
+  else if (cmnd == "get")
+  {
+    if (!result.count("key")) {
+      fmt::print(stderr, "Key is missing\n");
+      return 1;
+    }
+
+    std::optional<std::string> key_value = memoryStore.get(result["key"].as<std::string>());
+    if (key_value.has_value()) {
+      fmt::print("{}\n", key_value.value());
+    } else {
+      fmt::print("(nil)\n");
     }
   }
 
-  std::cout << "kvlite starting...\n";
-  kvlite::MemoryStore memoryStore;
-
-  memoryStore.set("name", "Ralph");
-  std::optional<std::string> value_true = memoryStore.get("name");
-  std::cout << "name ";
-  if (value_true.has_value()) {
-    std::cout << value_true.value() << "\n";
-  }
-  else {
-    std::cout << "not found\n";
+  // command == unknown
+  else
+  {
+    fmt::print(stderr, "Unknown command: {}\n", cmnd);
+    return 1;
   }
 
-  std::optional<std::string> value_false = memoryStore.get("age");
-  std::cout << "age: ";
-  if (value_false.has_value()) {
-    std::cout << value_false.value() << "\n";
-  }
-  else {
-    std::cout << "not found\n";
-  }
-  std::cout << "size: " << memoryStore.size() << "\n";
 
   return 0;
+
 }
