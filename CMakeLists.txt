@@ -1,10 +1,17 @@
 cmake_minimum_required(VERSION 3.22)
 
-project(KVLite VERSION 0.1.0 LANGUAGES C CXX)
+project(KVLite VERSION 0.2.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+option(KVLITE_BUILD_APP "Build the kvlite command-line app" ON)
+
+add_subdirectory(configured)
 add_subdirectory(src)
-add_subdirectory(app)
+
+if(KVLITE_BUILD_APP)
+  add_subdirectory(app)
+endif()
+

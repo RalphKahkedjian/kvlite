@@ -1,9 +1,19 @@
 #include <kvlite/memory_store.hpp>
+#include <kvlite/config.hpp>
 #include <iostream>
 #include <string>
+#include <string_view>
 #include <optional>
 
-int main() {
+int main(int argc, char* argv[]) {
+
+  if (argc > 1) {
+    std::string_view arg_value = argv[1];
+    if (arg_value == "--version") {
+      std::cout << "\nVersion: " << kvlite::project_name << " " << kvlite::project_version << "\n";
+      return 0;
+    }
+  }
 
   std::cout << "kvlite starting...\n";
   kvlite::MemoryStore memoryStore;
