@@ -9,11 +9,17 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 list(APPEND CMAKE_MODULE_PATH "${PROJECT_SOURCE_DIR}/cmake")
 
 option(KVLITE_BUILD_APP "Build the kvlite command-line app" ON)
+option(KVLITE_BUILD_TESTS "Enable a Unit Testing build" ON)
 
 include(Dependencies)
 
 add_subdirectory(configured)
 add_subdirectory(src)
+
+if(KVLITE_BUILD_TESTS)
+  include (CTest)
+  add_subdirectory(tests)
+endif()
 
 if(KVLITE_BUILD_APP)
   add_subdirectory(app)
