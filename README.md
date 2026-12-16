@@ -25,11 +25,13 @@ Ralph
 - Dependencies (fmt, cxxopts) downloaded automatically with FetchContent, pinned to fixed versions
 - Errors go to `stderr` with a non-zero exit code, so scripts can detect failures
 - `KVLITE_BUILD_APP` option to build only the library
+- Save and load data from disk
+- remove command
+- -f, --file option to choose the database file
 
 **Planned**
 
-- [ ] Save and load data from disk
-- [ ] More commands (`remove`, `export`)
+- [ ] More commands (`export`)
 - [ ] Write-ahead log, so no change is lost after a crash
 - [ ] JSON export
 - [ ] Unit tests with Catch2 and CTest
