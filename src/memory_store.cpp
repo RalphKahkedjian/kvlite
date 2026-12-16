@@ -36,4 +36,9 @@ namespace kvlite
     return keyValue_.size();
   }
 
+  const std::unordered_map<std::string, std::string>& MemoryStore::entries() const
+  {
+    return keyValue_;
+  }
+
 } // namespace kvlite
