@@ -6,6 +6,8 @@ add_executable(kvlite_tests
   test_persistent_store.cpp
 )
 
+kvlite_set_warnings(kvlite_tests)
+
 target_link_libraries(kvlite_tests PRIVATE kvlite_core Catch2::Catch2WithMain)
 
 catch_discover_tests(kvlite_tests)

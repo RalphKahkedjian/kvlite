@@ -10,8 +10,10 @@ list(APPEND CMAKE_MODULE_PATH "${PROJECT_SOURCE_DIR}/cmake")
 
 option(KVLITE_BUILD_APP "Build the kvlite command-line app" ON)
 option(KVLITE_BUILD_TESTS "Enable a Unit Testing build" ON)
+option(KVLITE_WARNINGS_AS_ERRORS "Treat compiler warnings as errors" OFF)
 
 include(Dependencies)
+include(Warnings)
 
 add_subdirectory(configured)
 add_subdirectory(src)
