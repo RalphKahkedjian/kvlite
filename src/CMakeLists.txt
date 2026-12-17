@@ -10,3 +10,4 @@ ${PROJECT_SOURCE_DIR}/include
 ${CMAKE_BINARY_DIR}/configured/include
 )
 
+target_compile_features(kvlite_core PUBLIC cxx_std_17)

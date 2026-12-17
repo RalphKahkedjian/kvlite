@@ -7,11 +7,12 @@
 #include <filesystem>
 
 #include <kvlite/memory_store.hpp>
+#include <kvlite/storage_engine.hpp>
 
 namespace kvlite
 {
 
-  class PersistentStore
+  class PersistentStore: public StorageEngine
   {
     private:
       std::filesystem::path filePath_;
@@ -22,10 +23,10 @@ namespace kvlite
     public:
       explicit PersistentStore(std::filesystem::path filePath);
       
-      void set(const std::string& key, const std::string& value);
-      std::optional<std::string> get(const std::string& key) const;
-      bool remove(const std::string& key);
-      std::size_t size() const;
+      void set(const std::string& key, const std::string& value) override;
+      std::optional<std::string> get(const std::string& key) const override;
+      bool remove(const std::string& key) override;
+      std::size_t size() const override;
   };
 
 } // namespace kvlite

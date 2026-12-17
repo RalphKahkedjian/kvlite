@@ -4,6 +4,7 @@ include(Catch)
 add_executable(kvlite_tests 
   test_memory_store.cpp 
   test_persistent_store.cpp
+  test_storage_engine.cpp
 )
 
 kvlite_set_warnings(kvlite_tests)
