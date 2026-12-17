@@ -1,6 +1,7 @@
 add_library(kvlite_core STATIC
   memory_store.cpp
   persistent_store.cpp
+  write_ahead_log.cpp
 )
 
 kvlite_set_warnings(kvlite_core)
