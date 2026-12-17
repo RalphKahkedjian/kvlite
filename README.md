@@ -26,12 +26,14 @@ Data is saved to a file (`kvlite.db` by default), so it survives between runs.
 - Version generated from CMake with `configure_file`
 - Dependencies downloaded automatically with FetchContent, pinned to fixed versions
 - Errors go to `stderr` with a non-zero exit code, so scripts can detect failures
-- Unit tests with Catch2, run through CTest
-- `KVLITE_BUILD_APP` and `KVLITE_BUILD_TESTS` options
+- `StorageEngine` interface implemented by both stores, so code can work with any store through one type
+- Unit tests with Catch2, run through CTest, including a shared contract test that runs the same checks on every store
+- Compiler warnings (`-Wall -Wextra -Wpedantic -Wshadow`, `/W4` on MSVC) with an optional warnings-as-errors mode
+- The library requires C++17 through `target_compile_features`, so projects that use it get the right standard automatically
+- `KVLITE_BUILD_APP`, `KVLITE_BUILD_TESTS` and `KVLITE_WARNINGS_AS_ERRORS` options
 
 **Planned**
 
-- [ ] Compiler warnings and a `StorageEngine` interface
 - [ ] Write-ahead log, so no change is lost after a crash
 - [ ] Sanitizers and LTO
 - [ ] More commands (`export`) and JSON export
@@ -97,11 +99,13 @@ city	Beirut
 kvlite/
 ├── CMakeLists.txt              # project settings, options, adds the subfolders
 ├── cmake/
-│   └── Dependencies.cmake      # downloads fmt, cxxopts and Catch2 with FetchContent
+│   ├── Dependencies.cmake      # downloads fmt, cxxopts and Catch2 with FetchContent
+│   └── Warnings.cmake          # kvlite_set_warnings(): compiler warnings per target
 ├── configured/
 │   ├── CMakeLists.txt
 │   └── config.hpp.in           # template for kvlite/config.hpp (name + version)
 ├── include/kvlite/             # public headers of the library
+│   ├── storage_engine.hpp      # abstract interface for every store
 │   ├── memory_store.hpp
 │   └── persistent_store.hpp
 ├── src/                        # library implementation (kvlite_core)
@@ -114,7 +118,8 @@ kvlite/
 └── tests/                      # unit tests (kvlite_tests)
     ├── CMakeLists.txt
     ├── test_memory_store.cpp
-    └── test_persistent_store.cpp
+    ├── test_persistent_store.cpp
+    └── test_storage_engine.cpp # contract test run on every store
 ```
 
 ## Build
@@ -142,6 +147,7 @@ ctest --test-dir build --output-on-failure
 | --- | --- | --- |
 | `KVLITE_BUILD_APP` | `ON` | Build the `kvlite` command-line app |
 | `KVLITE_BUILD_TESTS` | `ON` | Build the unit tests (downloads Catch2) |
+| `KVLITE_WARNINGS_AS_ERRORS` | `OFF` | Treat compiler warnings as errors, so any warning stops the build |
 
 ```bash
 cmake -S . -B build -DKVLITE_BUILD_APP=OFF -DKVLITE_BUILD_TESTS=OFF   # library only
@@ -157,6 +163,16 @@ store.set("name", "Ralph");                    // saved to disk right away
 
 if (auto value = store.get("name")) {
     // use *value
+}
+```
+
+Both stores implement `kvlite::StorageEngine`, so a function can accept either one:
+
+```cpp
+#include <kvlite/storage_engine.hpp>
+
+void fill(kvlite::StorageEngine& store) {
+    store.set("city", "Beirut");   // works with MemoryStore and PersistentStore
 }
 ```
 
