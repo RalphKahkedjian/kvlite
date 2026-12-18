@@ -21,6 +21,8 @@ namespace kvlite
       WriteAheadLog wal_;
       void load();
       void save() const;
+      std::size_t walRecords_ = 0;
+      static constexpr std::size_t kCompactThreshold = 1000; // walRecords_ has a limit of 1000, if reached, call compact()
 
     public:
       explicit PersistentStore(std::filesystem::path filePath);
@@ -29,6 +31,7 @@ namespace kvlite
       std::optional<std::string> get(const std::string& key) const override;
       bool remove(const std::string& key) override;
       std::size_t size() const override;
+      void compact();
   };
 
 } // namespace kvlite

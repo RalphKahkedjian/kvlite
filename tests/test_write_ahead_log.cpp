@@ -7,6 +7,8 @@
 #include <fstream>
 #include <stdexcept>
 
+#include "test_helpers.hpp"
+
 TEST_CASE("replay applies the logged changes")
 {
   auto path = std::filesystem::temp_directory_path() / "kvlite_wal_test.wal";
@@ -55,4 +57,36 @@ TEST_CASE("replay throws on a corrupt line")
   }
 
   std::filesystem::remove(path);
+}
+
+
+TEST_CASE("a cut-off last line is ignored")
+{
+  auto path = std::filesystem::temp_directory_path()/"kvlite_cut_test.wal";
+  removeDatabaseFiles(path);
+
+  {
+    std::ofstream out(path);
+    out << "SET\tname\tRalph\n"
+      "SET\tcity\tBeirut";
+  }
+
+  kvlite::MemoryStore store;
+
+  {
+    kvlite::WriteAheadLog log(path);
+
+    auto count = log.replay(store);
+    REQUIRE(count == 1);
+    
+    auto name = store.get("name");
+    auto city = store.get("city");
+
+    REQUIRE(name.has_value());
+    REQUIRE(*name == "Ralph");
+
+    REQUIRE_FALSE(city.has_value());
+  }
+
+  removeDatabaseFiles(path);
 }

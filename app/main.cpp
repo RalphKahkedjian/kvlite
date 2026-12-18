@@ -111,6 +111,12 @@ int main(int argc, char* argv[]) {
         }
       }
 
+      else if (cmnd == "compact")
+      {
+        persistentStore.compact();
+        fmt::print("OK\n");
+      }
+
       // command == unknown
       else
       {

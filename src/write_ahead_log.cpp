@@ -45,6 +45,11 @@ namespace kvlite
 
     std::string line;
     while(std::getline(in, line)) {
+
+      if (in.eof()) {
+        break;
+      }
+
       auto i = line.find("\t");
       if (i == std::string::npos) {
         throw std::runtime_error("Corrupt log line: missing tab");
@@ -76,6 +81,17 @@ namespace kvlite
     }
 
     return counter;
+  }
+
+  void WriteAheadLog::clear()
+  {
+    out_.close();
+    out_.open(path_, std::ios::trunc);
+
+    if(!out_)
+    {
+      throw std::runtime_error("Failed to clear the log.");
+    }
   }
   
 } // namespace kvlite

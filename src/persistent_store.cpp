@@ -5,11 +5,10 @@
 
 namespace kvlite
 {
-
   PersistentStore::PersistentStore(std::filesystem::path filePath)
     : filePath_(filePath), wal_(filePath.string() + ".wal") {
       load();
-      wal_.replay(memoryStore_);
+      walRecords_ = wal_.replay(memoryStore_);
     }
 
   void PersistentStore::set(const std::string& key, const std::string& value)
@@ -22,6 +21,11 @@ namespace kvlite
     
     wal_.appendSet(key, value);
     memoryStore_.set(key, value);
+    ++walRecords_;
+    
+    if (walRecords_ >= kCompactThreshold) {
+      compact();
+    }
   }
 
   std::optional<std::string> PersistentStore::get(const std::string& key) const
@@ -43,6 +47,10 @@ namespace kvlite
     
     wal_.appendRemove(key);
     memoryStore_.remove(key);
+    ++walRecords_;
+    if (walRecords_ >= kCompactThreshold) {
+      compact();
+    }
     return true;
   }
 
@@ -75,14 +83,29 @@ namespace kvlite
 
   void PersistentStore::save() const
   {
-    std::ofstream out(filePath_);
-    if (!out) {
-      throw std::runtime_error("Error opening the file");
+    std::string tempPath = filePath_.string() + ".tmp";
+
+    {
+      std::ofstream out(tempPath);
+      if (!out)
+      {
+        throw std::runtime_error("Error opening the file.");
+      }
+
+      for (const auto& pair: memoryStore_.entries())
+      {
+        out << pair.first << "\t" << pair.second << "\n";
+      }
     }
 
-    for(const auto& pair: memoryStore_.entries()) {
-      out << pair.first << '\t' << pair.second << '\n';
-    }
+    std::filesystem::rename(tempPath, filePath_);
+  }
+
+  void PersistentStore::compact()
+  {
+    save();
+    wal_.clear();
+    walRecords_ = 0;
   }
 
 } // namespace kvlite
