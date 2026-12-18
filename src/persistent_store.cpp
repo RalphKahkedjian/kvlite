@@ -7,8 +7,9 @@ namespace kvlite
 {
 
   PersistentStore::PersistentStore(std::filesystem::path filePath)
-    : filePath_(filePath) {
+    : filePath_(filePath), wal_(filePath.string() + ".wal") {
       load();
+      wal_.replay(memoryStore_);
     }
 
   void PersistentStore::set(const std::string& key, const std::string& value)
@@ -18,9 +19,9 @@ namespace kvlite
       {
         throw std::invalid_argument("Key and value must not contain a tab or endline");
       }
-
+    
+    wal_.appendSet(key, value);
     memoryStore_.set(key, value);
-    save();
   }
 
   std::optional<std::string> PersistentStore::get(const std::string& key) const
@@ -35,12 +36,14 @@ namespace kvlite
 
   bool PersistentStore::remove(const std::string& key)
   {
-    bool result = memoryStore_.remove(key);
-    if (result) {
-      save();
+    bool exists = memoryStore_.get(key).has_value();
+    if (!exists) {
+      return false;
     }
-
-    return result;
+    
+    wal_.appendRemove(key);
+    memoryStore_.remove(key);
+    return true;
   }
 
   void PersistentStore::load()

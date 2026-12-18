@@ -8,6 +8,7 @@
 
 #include <kvlite/memory_store.hpp>
 #include <kvlite/storage_engine.hpp>
+#include <kvlite/write_ahead_log.hpp>
 
 namespace kvlite
 {
@@ -17,6 +18,7 @@ namespace kvlite
     private:
       std::filesystem::path filePath_;
       MemoryStore memoryStore_;
+      WriteAheadLog wal_;
       void load();
       void save() const;
 
