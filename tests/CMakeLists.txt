@@ -9,6 +9,7 @@ add_executable(kvlite_tests
 )
 
 kvlite_set_warnings(kvlite_tests)
+kvlite_enable_sanitizers(kvlite_tests)
 
 target_link_libraries(kvlite_tests PRIVATE kvlite_core Catch2::Catch2WithMain)
 

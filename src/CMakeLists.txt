@@ -5,6 +5,7 @@ add_library(kvlite_core STATIC
 )
 
 kvlite_set_warnings(kvlite_core)
+kvlite_enable_sanitizers(kvlite_core)
 
 target_include_directories(kvlite_core PUBLIC
 ${PROJECT_SOURCE_DIR}/include
