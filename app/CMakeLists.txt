@@ -2,5 +2,6 @@ add_executable(kvlite main.cpp)
 
 kvlite_set_warnings(kvlite)
 kvlite_enable_sanitizers(kvlite)
+kvlite_enable_lto(kvlite)
 
 target_link_libraries(kvlite PRIVATE kvlite_core fmt::fmt cxxopts::cxxopts)
