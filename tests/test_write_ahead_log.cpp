@@ -1,16 +1,13 @@
 #include <catch2/catch_test_macros.hpp>
-
-#include <kvlite/write_ahead_log.hpp>
-#include <kvlite/memory_store.hpp>
-
 #include <filesystem>
 #include <fstream>
+#include <kvlite/memory_store.hpp>
+#include <kvlite/write_ahead_log.hpp>
 #include <stdexcept>
 
 #include "test_helpers.hpp"
 
-TEST_CASE("replay applies the logged changes")
-{
+TEST_CASE("replay applies the logged changes") {
   auto path = std::filesystem::temp_directory_path() / "kvlite_wal_test.wal";
   std::filesystem::remove(path);
 
@@ -33,15 +30,14 @@ TEST_CASE("replay applies the logged changes")
     REQUIRE(city.has_value());
     REQUIRE(*city == "Beirut");
 
-    REQUIRE_FALSE(store.get("name").has_value()); 
+    REQUIRE_FALSE(store.get("name").has_value());
     REQUIRE(store.size() == 1);
   }
 
   std::filesystem::remove(path);
 }
 
-TEST_CASE("replay throws on a corrupt line")
-{
+TEST_CASE("replay throws on a corrupt line") {
   auto path = std::filesystem::temp_directory_path() / "kvlite_wal_corrupt.wal";
   std::filesystem::remove(path);
 
@@ -59,16 +55,14 @@ TEST_CASE("replay throws on a corrupt line")
   std::filesystem::remove(path);
 }
 
-
-TEST_CASE("a cut-off last line is ignored")
-{
-  auto path = std::filesystem::temp_directory_path()/"kvlite_cut_test.wal";
+TEST_CASE("a cut-off last line is ignored") {
+  auto path = std::filesystem::temp_directory_path() / "kvlite_cut_test.wal";
   removeDatabaseFiles(path);
 
   {
     std::ofstream out(path);
     out << "SET\tname\tRalph\n"
-      "SET\tcity\tBeirut";
+           "SET\tcity\tBeirut";
   }
 
   kvlite::MemoryStore store;
@@ -78,7 +72,7 @@ TEST_CASE("a cut-off last line is ignored")
 
     auto count = log.replay(store);
     REQUIRE(count == 1);
-    
+
     auto name = store.get("name");
     auto city = store.get("city");
 

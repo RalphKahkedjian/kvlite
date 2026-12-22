@@ -1,15 +1,13 @@
 #include <catch2/catch_test_macros.hpp>
 #include <kvlite/memory_store.hpp>
 
-TEST_CASE("Store")
-{
+TEST_CASE("Store") {
   kvlite::MemoryStore memoryStore;
   memoryStore.set("name", "Ralph");
-  REQUIRE(memoryStore.size() == 1); 
+  REQUIRE(memoryStore.size() == 1);
 }
 
-TEST_CASE("set then get returns the value")
-{
+TEST_CASE("set then get returns the value") {
   kvlite::MemoryStore memoryStore;
   memoryStore.set("name", "Ralph");
   auto result = memoryStore.get("name");
@@ -17,8 +15,7 @@ TEST_CASE("set then get returns the value")
   REQUIRE(*result == "Ralph");
 }
 
-TEST_CASE("remove and check if it actually removes the key")
-{
+TEST_CASE("remove and check if it actually removes the key") {
   kvlite::MemoryStore memoryStore;
   memoryStore.set("city", "Yerevan");
   REQUIRE(memoryStore.remove("city"));

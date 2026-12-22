@@ -19,6 +19,7 @@ include(Dependencies)
 include(Warnings)
 include(Sanitizers)
 include(LTO)
+include(Tools)
 
 add_subdirectory(configured)
 add_subdirectory(src)

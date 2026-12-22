@@ -1,14 +1,12 @@
 #include <catch2/catch_test_macros.hpp>
-#include <kvlite/persistent_store.hpp>
-
 #include <filesystem>
+#include <kvlite/persistent_store.hpp>
 #include <stdexcept>
 
 #include "test_helpers.hpp"
 
-TEST_CASE("data survives a new store")
-{
-  auto path = std::filesystem::temp_directory_path()/"kvlite_test.db";
+TEST_CASE("data survives a new store") {
+  auto path = std::filesystem::temp_directory_path() / "kvlite_test.db";
   removeDatabaseFiles(path);
 
   {
@@ -26,18 +24,16 @@ TEST_CASE("data survives a new store")
   removeDatabaseFiles(path);
 }
 
-TEST_CASE("key with a tab throws")
-{
-  auto path = std::filesystem::temp_directory_path()/"kvlite_test.db";
+TEST_CASE("key with a tab throws") {
+  auto path = std::filesystem::temp_directory_path() / "kvlite_test.db";
   removeDatabaseFiles(path);
 
   kvlite::PersistentStore newPersistentStore(path);
   REQUIRE_THROWS_AS(newPersistentStore.set("\t", "ralph"), std::invalid_argument);
 }
 
-TEST_CASE("compaction keeps the data and empties the log")
-{
-  auto path = std::filesystem::temp_directory_path()/"kvlite_test.db";
+TEST_CASE("compaction keeps the data and empties the log") {
+  auto path = std::filesystem::temp_directory_path() / "kvlite_test.db";
   removeDatabaseFiles(path);
 
   {
@@ -46,7 +42,7 @@ TEST_CASE("compaction keeps the data and empties the log")
     oldPersistentStore.set("age", "21");
     oldPersistentStore.set("city", "Beirut");
     oldPersistentStore.set("role", "swe");
-    
+
     oldPersistentStore.remove("role");
 
     oldPersistentStore.compact();

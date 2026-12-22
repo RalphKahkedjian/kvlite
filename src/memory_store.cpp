@@ -1,44 +1,34 @@
 #include <kvlite/memory_store.hpp>
 
-namespace kvlite
-{
+namespace kvlite {
 
-  void MemoryStore::set(const std::string& key, const std::string& value)
-  {
-    keyValue_[key] = value;
+void MemoryStore::set(const std::string& key, const std::string& value) { keyValue_[key] = value; }
+
+std::optional<std::string> MemoryStore::get(const std::string& key) const {
+  auto it = keyValue_.find(key);
+
+  if (it == keyValue_.end()) {
+    return std::nullopt;
   }
 
-  std::optional<std::string> MemoryStore::get(const std::string& key) const
-  {
-    auto it = keyValue_.find(key);
-    
-    if (it == keyValue_.end()) {
-      return std::nullopt;
-    }
+  return it->second;
+}
 
-    return it->second;
+bool MemoryStore::remove(const std::string& key) {
+  auto it = keyValue_.find(key);
+
+  if (it == keyValue_.end()) {
+    return false;
   }
 
-  bool MemoryStore::remove(const std::string& key)
-  {
-    auto it = keyValue_.find(key);
+  keyValue_.erase(it);
+  return true;
+}
 
-    if (it == keyValue_.end()) {
-      return false;
-    }
+std::size_t MemoryStore::size() const { return keyValue_.size(); }
 
-    keyValue_.erase(it);
-    return true;
-  }
+const std::unordered_map<std::string, std::string>& MemoryStore::entries() const {
+  return keyValue_;
+}
 
-  std::size_t MemoryStore::size() const
-  {
-    return keyValue_.size();
-  }
-
-  const std::unordered_map<std::string, std::string>& MemoryStore::entries() const
-  {
-    return keyValue_;
-  }
-
-} // namespace kvlite
+}  // namespace kvlite
