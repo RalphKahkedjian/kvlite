@@ -1,0 +1,21 @@
+# ninja log v7
+2	93	8196712761330043	cxxopts-populate-prefix/src/cxxopts-populate-stamp/cxxopts-populate-mkdir	45bfffb6df75c99a
+2	93	8196712761330043	C:/Users/k/Desktop/kvlite/build-release/_deps/cxxopts-subbuild/cxxopts-populate-prefix/src/cxxopts-populate-stamp/cxxopts-populate-mkdir	45bfffb6df75c99a
+94	8531	8196712845688363	cxxopts-populate-prefix/src/cxxopts-populate-stamp/cxxopts-populate-download	c4decf90284093a5
+94	8531	8196712845688363	C:/Users/k/Desktop/kvlite/build-release/_deps/cxxopts-subbuild/cxxopts-populate-prefix/src/cxxopts-populate-stamp/cxxopts-populate-download	c4decf90284093a5
+8531	8916	8196712845795649	cxxopts-populate-prefix/src/cxxopts-populate-stamp/cxxopts-populate-update	6ff1aed6ee647afd
+8531	8916	8196712845795649	C:/Users/k/Desktop/kvlite/build-release/_deps/cxxopts-subbuild/cxxopts-populate-prefix/src/cxxopts-populate-stamp/cxxopts-populate-update	6ff1aed6ee647afd
+8918	9035	8196712850703115	cxxopts-populate-prefix/src/cxxopts-populate-stamp/cxxopts-populate-patch	b7f4cd3d72dda98a
+8918	9035	8196712850703115	C:/Users/k/Desktop/kvlite/build-release/_deps/cxxopts-subbuild/cxxopts-populate-prefix/src/cxxopts-populate-stamp/cxxopts-populate-patch	b7f4cd3d72dda98a
+9035	9147	8196712851777472	cxxopts-populate-prefix/src/cxxopts-populate-stamp/cxxopts-populate-configure	9315774e5372bf42
+9035	9147	8196712851777472	C:/Users/k/Desktop/kvlite/build-release/_deps/cxxopts-subbuild/cxxopts-populate-prefix/src/cxxopts-populate-stamp/cxxopts-populate-configure	9315774e5372bf42
+9147	9254	8196712852917506	cxxopts-populate-prefix/src/cxxopts-populate-stamp/cxxopts-populate-build	875572af0a81f18b
+9147	9254	8196712852917506	C:/Users/k/Desktop/kvlite/build-release/_deps/cxxopts-subbuild/cxxopts-populate-prefix/src/cxxopts-populate-stamp/cxxopts-populate-build	875572af0a81f18b
+9254	9336	8196712853770842	cxxopts-populate-prefix/src/cxxopts-populate-stamp/cxxopts-populate-install	3ca12619b27af293
+9254	9336	8196712853770842	C:/Users/k/Desktop/kvlite/build-release/_deps/cxxopts-subbuild/cxxopts-populate-prefix/src/cxxopts-populate-stamp/cxxopts-populate-install	3ca12619b27af293
+9337	9411	8196712854523349	cxxopts-populate-prefix/src/cxxopts-populate-stamp/cxxopts-populate-test	dc8bd73b6b8908fd
+9337	9411	8196712854523349	C:/Users/k/Desktop/kvlite/build-release/_deps/cxxopts-subbuild/cxxopts-populate-prefix/src/cxxopts-populate-stamp/cxxopts-populate-test	dc8bd73b6b8908fd
+9411	9516	8196712855561268	CMakeFiles/cxxopts-populate-complete	55671aa57aac6d47
+9411	9516	8196712855561268	cxxopts-populate-prefix/src/cxxopts-populate-stamp/cxxopts-populate-done	55671aa57aac6d47
+9411	9516	8196712855561268	C:/Users/k/Desktop/kvlite/build-release/_deps/cxxopts-subbuild/CMakeFiles/cxxopts-populate-complete	55671aa57aac6d47
+9411	9516	8196712855561268	C:/Users/k/Desktop/kvlite/build-release/_deps/cxxopts-subbuild/cxxopts-populate-prefix/src/cxxopts-populate-stamp/cxxopts-populate-done	55671aa57aac6d47
