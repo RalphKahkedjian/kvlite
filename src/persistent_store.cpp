@@ -1,10 +1,11 @@
 #include <fstream>
 #include <kvlite/persistent_store.hpp>
 #include <stdexcept>
+#include <utility>
 
 namespace kvlite {
 PersistentStore::PersistentStore(std::filesystem::path filePath)
-    : filePath_(filePath), wal_(filePath.string() + ".wal") {
+    : filePath_(std::move(filePath)), wal_(filePath_.string() + ".wal") {
   load();
   walRecords_ = wal_.replay(memoryStore_);
 }

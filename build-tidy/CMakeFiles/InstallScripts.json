@@ -1,0 +1,16 @@
+{
+	"InstallScripts" : 
+	[
+		"C:/Users/k/Desktop/kvlite/build-tidy/cmake_install.cmake",
+		"C:/Users/k/Desktop/kvlite/build-tidy/_deps/catch2-build/cmake_install.cmake",
+		"C:/Users/k/Desktop/kvlite/build-tidy/_deps/catch2-build/src/cmake_install.cmake",
+		"C:/Users/k/Desktop/kvlite/build-tidy/_deps/fmt-build/cmake_install.cmake",
+		"C:/Users/k/Desktop/kvlite/build-tidy/_deps/cxxopts-build/cmake_install.cmake",
+		"C:/Users/k/Desktop/kvlite/build-tidy/_deps/cxxopts-build/include/cmake_install.cmake",
+		"C:/Users/k/Desktop/kvlite/build-tidy/configured/cmake_install.cmake",
+		"C:/Users/k/Desktop/kvlite/build-tidy/src/cmake_install.cmake",
+		"C:/Users/k/Desktop/kvlite/build-tidy/tests/cmake_install.cmake",
+		"C:/Users/k/Desktop/kvlite/build-tidy/app/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

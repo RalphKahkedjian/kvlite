@@ -12,19 +12,19 @@
 int main(int argc, char* argv[]) {
   // Setup options for cxxopts
   cxxopts::Options options("kvlite", "get and set variables in kvlite simple database");
-  options.add_options()("h,help", "Print help")("v,version", "Print version")(
-      "f,file", "Database file to use", cxxopts::value<std::string>()->default_value("kvlite.db"))(
-      "command", "The command entered by the user", cxxopts::value<std::string>())(
-      "key", "The key entered by the user to get value", cxxopts::value<std::string>())(
-      "value", "The value set for that key entered by the user", cxxopts::value<std::string>());
   options.positional_help("<command> [key] [value]");
-
-  options.parse_positional({"command", "key", "value"});
 
   cxxopts::ParseResult result;
 
   // Try to parse the arguments safely in a try / catch block
   try {
+    options.add_options()("h,help", "Print help")("v,version", "Print version")(
+      "f,file", "Database file to use", cxxopts::value<std::string>()->default_value("kvlite.db"))(
+      "command", "The command entered by the user", cxxopts::value<std::string>())(
+      "key", "The key entered by the user to get value", cxxopts::value<std::string>())(
+      "value", "The value set for that key entered by the user", cxxopts::value<std::string>());
+
+    options.parse_positional({"command", "key", "value"});
     result = options.parse(argc, argv);
   }
 
@@ -33,20 +33,24 @@ int main(int argc, char* argv[]) {
     return 1;
   }
 
+  catch (const std::exception& e) {
+    fmt::print(stderr, "An exception occurred: {}\n", e.what());
+    return 1;
+  }
   // if argument is help then print help
-  if (result.count("help")) {
+  if (result.contains("help")) {
     fmt::print("{}\n", options.help());
     return 0;
   }
 
   // if argument is version then print version
-  if (result.count("version")) {
+  if (result.contains("version")) {
     fmt::print("Version: {} {}\n", kvlite::project_name, kvlite::project_version);
     return 0;
   }
 
   // if no command
-  if (!result.count("command")) {
+  if (!result.contains("command")) {
     fmt::print("{}\n", options.help());
     return 1;
   }
@@ -58,7 +62,7 @@ int main(int argc, char* argv[]) {
     std::string cmnd = result["command"].as<std::string>();
     // command == set
     if (cmnd == "set") {
-      if (!result.count("key") || !result.count("value")) {
+      if (!result.contains("key") || !result.contains("value")) {
         fmt::print(stderr, "Key or value missing\n");
         return 1;
       }
@@ -69,7 +73,7 @@ int main(int argc, char* argv[]) {
 
     // command == get
     else if (cmnd == "get") {
-      if (!result.count("key")) {
+      if (!result.contains("key")) {
         fmt::print(stderr, "Key is missing\n");
         return 1;
       }
@@ -83,7 +87,7 @@ int main(int argc, char* argv[]) {
     }
 
     else if (cmnd == "remove") {
-      if (!result.count("key")) {
+      if (!result.contains("key")) {
         fmt::print(stderr, "Key is missing\n");
         return 1;
       }

@@ -14,5 +14,15 @@ if(CLANG_FORMAT)
     COMMENT "Formatting source files with clang-format")
 endif()
 
+function(kvlite_enable_clang_tidy TARGET)
+  if(NOT KVLITE_ENABLE_CLANG_TIDY)
+    return()
+  endif()
 
-
+  find_program(CLANG_TIDY clang-tidy)
+  if(CLANG_TIDY)
+    set_target_properties(${TARGET} PROPERTIES CXX_CLANG_TIDY ${CLANG_TIDY})
+  else()
+    message(WARNING "clang-tidy was requested but not found")
+  endif()
+endfunction()

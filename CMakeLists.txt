@@ -13,7 +13,9 @@ option(KVLITE_BUILD_TESTS "Enable a Unit Testing build" ON)
 option(KVLITE_WARNINGS_AS_ERRORS "Treat compiler warnings as errors" OFF)
 option(KVLITE_ENABLE_SANITIZERS "Build with AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
 option(KVLITE_ENABLE_LTO "Enable link-time optimization (LTO/IPO) for faster binaries" OFF)
-option(KVLITE_BUILD_BENCHMARKS "build the speed benchmark" OFF)
+option(KVLITE_BUILD_BENCHMARKS "Build the speed benchmark" OFF)
+option(KVLITE_ENABLE_CLANG_TIDY "Run clang-tidy on the code while compiling" OFF)
+
 
 include(Dependencies)
 include(Warnings)

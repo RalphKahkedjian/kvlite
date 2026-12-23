@@ -2,10 +2,11 @@
 #include <fstream>
 #include <kvlite/write_ahead_log.hpp>
 #include <stdexcept>
+#include <utility>
 
 namespace kvlite {
 
-WriteAheadLog::WriteAheadLog(std::filesystem::path path) : path_(path), out_(path_, std::ios::app) {
+WriteAheadLog::WriteAheadLog(std::filesystem::path path) : path_(std::move(path)), out_(path_, std::ios::app) {
   if (!out_) {
     throw std::runtime_error("Failed to open the file");
   }
@@ -43,13 +44,13 @@ std::size_t WriteAheadLog::replay(StorageEngine& store) const {
       break;
     }
 
-    auto i = line.find("\t");
+    auto i = line.find('\t');
     if (i == std::string::npos) {
       throw std::runtime_error("Corrupt log line: missing tab");
     }
     auto type = line.substr(0, i);
     if (type == "SET") {
-      auto j = line.find("\t", i + 1);
+      auto j = line.find('\t', i + 1);
       if (j == std::string::npos) {
         throw std::runtime_error("Corrupt log line: missing tab");
       }

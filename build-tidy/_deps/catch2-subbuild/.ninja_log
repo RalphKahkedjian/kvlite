@@ -1,0 +1,21 @@
+# ninja log v7
+3	81	8196731302882238	catch2-populate-prefix/src/catch2-populate-stamp/catch2-populate-mkdir	d503a9e4dac03d3d
+3	81	8196731302882238	C:/Users/k/Desktop/kvlite/build-tidy/_deps/catch2-subbuild/catch2-populate-prefix/src/catch2-populate-stamp/catch2-populate-mkdir	d503a9e4dac03d3d
+82	189212	8196733194207192	catch2-populate-prefix/src/catch2-populate-stamp/catch2-populate-download	8bd47f229af23307
+82	189212	8196733194207192	C:/Users/k/Desktop/kvlite/build-tidy/_deps/catch2-subbuild/catch2-populate-prefix/src/catch2-populate-stamp/catch2-populate-download	8bd47f229af23307
+189212	189543	8196733194287148	catch2-populate-prefix/src/catch2-populate-stamp/catch2-populate-update	7c7018a7f6938c2
+189212	189543	8196733194287148	C:/Users/k/Desktop/kvlite/build-tidy/_deps/catch2-subbuild/catch2-populate-prefix/src/catch2-populate-stamp/catch2-populate-update	7c7018a7f6938c2
+189551	189616	8196733198238721	catch2-populate-prefix/src/catch2-populate-stamp/catch2-populate-patch	56efc4eec0d2295e
+189551	189616	8196733198238721	C:/Users/k/Desktop/kvlite/build-tidy/_deps/catch2-subbuild/catch2-populate-prefix/src/catch2-populate-stamp/catch2-populate-patch	56efc4eec0d2295e
+189616	189679	8196733198877731	catch2-populate-prefix/src/catch2-populate-stamp/catch2-populate-configure	a6fc12bde4e848c8
+189616	189679	8196733198877731	C:/Users/k/Desktop/kvlite/build-tidy/_deps/catch2-subbuild/catch2-populate-prefix/src/catch2-populate-stamp/catch2-populate-configure	a6fc12bde4e848c8
+189679	189772	8196733199790228	catch2-populate-prefix/src/catch2-populate-stamp/catch2-populate-build	93cafcd53cf9590f
+189679	189772	8196733199790228	C:/Users/k/Desktop/kvlite/build-tidy/_deps/catch2-subbuild/catch2-populate-prefix/src/catch2-populate-stamp/catch2-populate-build	93cafcd53cf9590f
+189772	190105	8196733202656454	catch2-populate-prefix/src/catch2-populate-stamp/catch2-populate-install	4aece313754157bc
+189772	190105	8196733202656454	C:/Users/k/Desktop/kvlite/build-tidy/_deps/catch2-subbuild/catch2-populate-prefix/src/catch2-populate-stamp/catch2-populate-install	4aece313754157bc
+190105	190380	8196733205855618	catch2-populate-prefix/src/catch2-populate-stamp/catch2-populate-test	33522552016a592d
+190105	190380	8196733205855618	C:/Users/k/Desktop/kvlite/build-tidy/_deps/catch2-subbuild/catch2-populate-prefix/src/catch2-populate-stamp/catch2-populate-test	33522552016a592d
+190380	190498	8196733207052226	CMakeFiles/catch2-populate-complete	d947e9b53d28ee34
+190380	190498	8196733207052226	catch2-populate-prefix/src/catch2-populate-stamp/catch2-populate-done	d947e9b53d28ee34
+190380	190498	8196733207052226	C:/Users/k/Desktop/kvlite/build-tidy/_deps/catch2-subbuild/CMakeFiles/catch2-populate-complete	d947e9b53d28ee34
+190380	190498	8196733207052226	C:/Users/k/Desktop/kvlite/build-tidy/_deps/catch2-subbuild/catch2-populate-prefix/src/catch2-populate-stamp/catch2-populate-done	d947e9b53d28ee34
