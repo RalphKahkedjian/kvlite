@@ -1,4 +1,5 @@
 build*/
 kvlite.db
 kvlite.db.wal
+install-test/
 *.tmp

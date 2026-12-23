@@ -39,3 +39,5 @@ endif()
 if(KVLITE_BUILD_BENCHMARKS)
   add_subdirectory(bench)
 endif()
+
+include(Install)
