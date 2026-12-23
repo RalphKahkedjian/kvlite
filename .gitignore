@@ -1,4 +1,4 @@
-build/
+build*/
 kvlite.db
 kvlite.db.wal
 *.tmp

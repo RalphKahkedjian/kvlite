@@ -1,8 +1,8 @@
 list(APPEND CMAKE_MODULE_PATH ${catch2_SOURCE_DIR}/extras)
 include(Catch)
 
-add_executable(kvlite_tests 
-  test_memory_store.cpp 
+add_executable(kvlite_tests
+  test_memory_store.cpp
   test_persistent_store.cpp
   test_storage_engine.cpp
   test_write_ahead_log.cpp

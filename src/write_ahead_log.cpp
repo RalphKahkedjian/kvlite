@@ -6,7 +6,8 @@
 
 namespace kvlite {
 
-WriteAheadLog::WriteAheadLog(std::filesystem::path path) : path_(std::move(path)), out_(path_, std::ios::app) {
+WriteAheadLog::WriteAheadLog(std::filesystem::path path)
+    : path_(std::move(path)), out_(path_, std::ios::app) {
   if (!out_) {
     throw std::runtime_error("Failed to open the file");
   }

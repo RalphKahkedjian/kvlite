@@ -9,6 +9,6 @@ function(kvlite_enable_sanitizers TARGET)
     target_compile_options(${TARGET} PRIVATE ${SANITIZER_FLAGS})
     target_link_options(${TARGET} PRIVATE ${SANITIZER_FLAGS})
   endif()
-  
-  
+
+
 endfunction()

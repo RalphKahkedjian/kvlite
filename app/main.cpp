@@ -19,10 +19,11 @@ int main(int argc, char* argv[]) {
   // Try to parse the arguments safely in a try / catch block
   try {
     options.add_options()("h,help", "Print help")("v,version", "Print version")(
-      "f,file", "Database file to use", cxxopts::value<std::string>()->default_value("kvlite.db"))(
-      "command", "The command entered by the user", cxxopts::value<std::string>())(
-      "key", "The key entered by the user to get value", cxxopts::value<std::string>())(
-      "value", "The value set for that key entered by the user", cxxopts::value<std::string>());
+        "f,file", "Database file to use",
+        cxxopts::value<std::string>()->default_value("kvlite.db"))(
+        "command", "The command entered by the user", cxxopts::value<std::string>())(
+        "key", "The key entered by the user to get value", cxxopts::value<std::string>())(
+        "value", "The value set for that key entered by the user", cxxopts::value<std::string>());
 
     options.parse_positional({"command", "key", "value"});
     result = options.parse(argc, argv);
