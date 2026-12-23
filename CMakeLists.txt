@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.22)
 
-project(KVLite VERSION 0.3.0 LANGUAGES C CXX)
+project(KVLite VERSION 1.0.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -15,7 +15,7 @@ option(KVLITE_ENABLE_SANITIZERS "Build with AddressSanitizer and UndefinedBehavi
 option(KVLITE_ENABLE_LTO "Enable link-time optimization (LTO/IPO) for faster binaries" OFF)
 option(KVLITE_BUILD_BENCHMARKS "Build the speed benchmark" OFF)
 option(KVLITE_ENABLE_CLANG_TIDY "Run clang-tidy on the code while compiling" OFF)
-option(KVLITE_ENABLE_COVERAGE "Build with one code coverage instrumentation" OFF)
+option(KVLITE_ENABLE_COVERAGE "Build with code coverage instrumentation" OFF)
 
 include(Dependencies)
 include(Warnings)
