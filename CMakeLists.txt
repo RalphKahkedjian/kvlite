@@ -22,6 +22,7 @@ include(Warnings)
 include(Sanitizers)
 include(LTO)
 include(Tools)
+include(Docs)
 include(Coverage)
 
 add_subdirectory(configured)
