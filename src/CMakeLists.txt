@@ -8,6 +8,7 @@ kvlite_set_warnings(kvlite_core)
 kvlite_enable_sanitizers(kvlite_core)
 kvlite_enable_lto(kvlite_core)
 kvlite_enable_clang_tidy(kvlite_core)
+kvlite_enable_coverage(kvlite_core)
 
 target_include_directories(kvlite_core PUBLIC
 ${PROJECT_SOURCE_DIR}/include

@@ -15,13 +15,14 @@ option(KVLITE_ENABLE_SANITIZERS "Build with AddressSanitizer and UndefinedBehavi
 option(KVLITE_ENABLE_LTO "Enable link-time optimization (LTO/IPO) for faster binaries" OFF)
 option(KVLITE_BUILD_BENCHMARKS "Build the speed benchmark" OFF)
 option(KVLITE_ENABLE_CLANG_TIDY "Run clang-tidy on the code while compiling" OFF)
-
+option(KVLITE_ENABLE_COVERAGE "Build with one code coverage instrumentation" OFF)
 
 include(Dependencies)
 include(Warnings)
 include(Sanitizers)
 include(LTO)
 include(Tools)
+include(Coverage)
 
 add_subdirectory(configured)
 add_subdirectory(src)
