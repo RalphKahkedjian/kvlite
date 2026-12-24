@@ -27,6 +27,7 @@ Every change goes to a **write-ahead log** before it touches memory, so a crash 
 - Crash recovery: on start-up, the snapshot is loaded and the log is replayed on top of it
 - Torn-write handling: a last log line cut off by a crash is ignored instead of breaking the database
 - Compaction: after 1,000 log records (or on demand), a fresh snapshot is written to a temp file, atomically renamed into place, and the log is cleared
+- Prefix listing: `keysWithPrefix("user:")` returns every key that starts with a prefix, sorted
 - Corrupt files and invalid input are rejected with clear errors
 - `get` returns `std::optional`, so a missing key is never confused with a value
 
@@ -39,9 +40,9 @@ Every change goes to a **write-ahead log** before it touches memory, so a crash 
 
 - Library (`kvlite::core`) and app built separately, one `CMakeLists.txt` per folder
 - Installable with `cmake --install` and usable from other projects with `find_package(kvlite)`
-- 11 unit tests with Catch2 and CTest, including a contract test that runs the same checks on every store
+- 14 unit tests with Catch2 and CTest, including a contract test that runs the same checks on every store
 - ~90% line coverage of the library
-- CI on Linux, Windows and macOS (GCC, MSVC and Clang), with warnings as errors and a sanitizer job
+- CI on Linux and Windows (GCC and MSVC), with warnings as errors and a sanitizer job
 - AddressSanitizer and UndefinedBehaviorSanitizer, clang-tidy, clang-format and pre-commit hooks
 - Optional link-time optimization and a speed benchmark
 - API documentation generated with Doxygen
@@ -71,6 +72,7 @@ Every change goes to a **write-ahead log** before it touches memory, so a crash 
 - **Log first, memory second.** If the program dies right after writing the log, the change is replayed on the next start, so nothing acknowledged with `OK` is lost.
 - **Snapshots are never edited in place.** A new snapshot is written to a temporary file and swapped in with a rename, so a crash leaves either the old snapshot or the new one, never a half-written file.
 - **Replaying is safe to repeat.** If a crash happens between writing the snapshot and clearing the log, replaying the old log on top of the new snapshot gives the same result.
+- **Reads never touch the disk.** `get`, `size` and `keysWithPrefix` are answered from the in-memory map.
 
 Both files are plain text, one record per line, fields separated by a tab:
 
@@ -184,7 +186,7 @@ cmake --install build --prefix /path/to/install
 ### Use it from another CMake project
 
 ```cmake
-find_package(kvlite 1.0 REQUIRED)
+find_package(kvlite 1.1 REQUIRED)
 target_link_libraries(my_app PRIVATE kvlite::core)
 ```
 
@@ -196,7 +198,7 @@ Or pull it in directly with FetchContent:
 include(FetchContent)
 FetchContent_Declare(kvlite
   GIT_REPOSITORY https://github.com/RalphKahkedjian/kvlite
-  GIT_TAG        main)
+  GIT_TAG        v1.1.0)
 set(KVLITE_BUILD_APP OFF)
 set(KVLITE_BUILD_TESTS OFF)
 FetchContent_MakeAvailable(kvlite)
@@ -219,6 +221,24 @@ int main() {
   }
 }
 ```
+
+### Listing keys by prefix
+
+Design keys with a prefix per group, then list a whole group in one call:
+
+```cpp
+store.set("user:2:name", "Maya");
+store.set("user:1:name", "Ralph");
+store.set("order:7", "pending");
+
+for (const auto& key : store.keysWithPrefix("user:")) {
+  std::cout << key << '\n';  // user:1:name, then user:2:name (sorted)
+}
+```
+
+End the prefix with the separator (`"user:1:"`, not `"user:1"`), otherwise `user:1` would also match `user:10`, `user:12`, and so on.
+
+### One interface, two stores
 
 Both stores implement `kvlite::StorageEngine`, so a function can accept either one:
 
@@ -245,7 +265,7 @@ kvlite/
 ├── app/                        # command-line tool (kvlite)
 ├── tests/                      # Catch2 unit tests (kvlite_tests)
 ├── bench/                      # speed benchmark (kvlite_bench)
-└── .github/workflows/ci.yml    # CI on Linux, Windows and macOS + sanitizers
+└── .github/workflows/ci.yml    # CI on Linux and Windows + sanitizers
 ```
 
 ## Limitations
@@ -257,6 +277,7 @@ KVLite shows how a storage engine works, but it is not a replacement for SQLite,
 - **All data lives in memory:** the whole database is loaded into a hash map, so it must fit in RAM.
 - **`flush` is not `fsync`:** data reaches the operating system immediately, but a sudden power loss can still drop the very last writes.
 - **Text format:** keys and values cannot contain tabs or newlines.
+- **Prefix listing scans every key:** `keysWithPrefix` checks the whole hash map, so it takes longer as the database grows (an ordered index would make it faster).
 
 ## Dependencies
 
