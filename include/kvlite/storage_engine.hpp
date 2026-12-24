@@ -3,6 +3,7 @@
 #include <cstddef>
 #include <optional>
 #include <string>
+#include <vector>
 
 namespace kvlite {
 
@@ -37,6 +38,17 @@ class StorageEngine {
 
   /// @brief Returns the number of keys in the store.
   virtual std::size_t size() const = 0;
+
+  /**
+   * @brief List all keys that start with a given prefix
+   *
+   * @param prefix the text the keys must start with, e.g. "bix:42:" (an empty prefix returns all
+   keys)
+
+   * @return std::vector<std::string> the matching keys, sorted in ascending order (empty if no key
+   matches)
+   */
+  virtual std::vector<std::string> keysWithPrefix(const std::string& prefix) const = 0;
 };
 
 }  // namespace kvlite

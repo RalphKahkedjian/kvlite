@@ -3,6 +3,8 @@
 #include <kvlite/memory_store.hpp>
 #include <kvlite/persistent_store.hpp>
 #include <kvlite/storage_engine.hpp>
+#include <string>
+#include <vector>
 
 #include "test_helpers.hpp"
 
@@ -53,6 +55,48 @@ TEST_CASE("PersistentStore follows the StorageEngine contract") {
   {
     kvlite::PersistentStore persistentStore(path);
     checkStoreContract(persistentStore);
+  }
+
+  removeDatabaseFiles(path);
+}
+
+TEST_CASE("keysWithPrefix returns only matching keys, sorted - MemoryStore") {
+  kvlite::MemoryStore memoryStore;
+  memoryStore.set("biz:42:slot:17:00", "x");
+  memoryStore.set("biz:42:slot:10:00", "y");
+  memoryStore.set("biz:57:slot:09:00", "z");
+  memoryStore.set("biz:4:slot:12:00", "q");
+
+  REQUIRE(memoryStore.keysWithPrefix("biz:42:") ==
+          std::vector<std::string>{"biz:42:slot:10:00", "biz:42:slot:17:00"});
+  REQUIRE(memoryStore.keysWithPrefix("").size() == 4);
+}
+
+TEST_CASE("keysWithPrefix returns empty with no corresponding prefix") {
+  kvlite::MemoryStore memoryStore;
+  memoryStore.set("biz:42:slot:17:00", "x");
+  memoryStore.set("biz:42:slot:10:00", "y");
+  memoryStore.set("biz:57:slot:09:00", "z");
+  memoryStore.set("biz:4:slot:12:00", "q");
+
+  REQUIRE(memoryStore.keysWithPrefix("biz:99:").empty());
+}
+
+TEST_CASE("keysWithPrefix returns only matching keys, sorted - PersistentStore") {
+  auto path = std::filesystem::temp_directory_path() / "kvlite_contract_test.db";
+  removeDatabaseFiles(path);
+
+  {
+    kvlite::PersistentStore persistentStore(path);
+    persistentStore.set("biz:42:slot:17:00", "x");
+    persistentStore.set("biz:42:slot:10:00", "y");
+    persistentStore.set("biz:57:slot:09:00", "z");
+    persistentStore.set("biz:4:slot:12:00", "q");
+
+    REQUIRE(persistentStore.keysWithPrefix("biz:42:") ==
+            std::vector<std::string>{"biz:42:slot:10:00", "biz:42:slot:17:00"});
+    REQUIRE(persistentStore.keysWithPrefix("bix:99:").empty());
+    REQUIRE(persistentStore.keysWithPrefix("").size() == 4);
   }
 
   removeDatabaseFiles(path);

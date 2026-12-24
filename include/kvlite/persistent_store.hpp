@@ -28,6 +28,7 @@ class PersistentStore : public StorageEngine {
   std::optional<std::string> get(const std::string& key) const override;
   bool remove(const std::string& key) override;
   std::size_t size() const override;
+  virtual std::vector<std::string> keysWithPrefix(const std::string& prefix) const override;
   void compact();
 };
 

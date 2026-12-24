@@ -92,4 +92,8 @@ void PersistentStore::compact() {
   walRecords_ = 0;
 }
 
+std::vector<std::string> PersistentStore::keysWithPrefix(const std::string& prefix) const {
+  return memoryStore_.keysWithPrefix(prefix);
+}
+
 }  // namespace kvlite
